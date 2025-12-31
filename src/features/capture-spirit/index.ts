@@ -1,0 +1,2 @@
+export { useCaptureSpirit } from './model';
+

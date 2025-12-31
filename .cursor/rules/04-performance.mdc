@@ -1,0 +1,116 @@
+---
+alwaysApply: true
+---
+
+# 04. Производительность и безопасность
+
+> Связанные: `01-base.mdc`, `02-architecture.mdc`, `03-rendering.mdc`, `05-checklist.mdc`
+
+---
+
+## 1. Перф-бюджеты
+
+### Размеры (gzip)
+| Ресурс | Лимит |
+|--------|-------|
+| JS | ≤ 170 KB |
+| CSS | ≤ 50 KB |
+| Главное изображение | ≤ 200 KB |
+| Ошибки в консоли | 0 |
+
+### Core Web Vitals
+| Метрика | Цель |
+|---------|------|
+| LCP | ≤ 2.5s |
+| INP | ≤ 200ms |
+| CLS | ≤ 0.1 |
+
+---
+
+## 2. Оптимизация изображений
+
+- Форматы: WebP/AVIF
+- Next.js `<Image>` с автооптимизацией
+- Атрибуты: `width`, `height` (обязательно для CLS)
+- `priority` для LCP-изображений
+- `loading="lazy"` для below-the-fold
+
+---
+
+## 3. Шрифты
+
+- `next/font` для автоматической оптимизации
+- Только нужные подмножества
+- `font-display: swap` или `optional`
+- Предзагрузка критичных
+
+---
+
+## 4. Оптимизация кода
+
+### Code Splitting
+- Автоматический по маршрутам (App Router)
+- `next/dynamic` для тяжёлых компонентов
+- `loading` prop для Suspense границ
+
+### Tree Shaking
+- Named exports вместо default
+- Избегать barrel-файлов с re-export всего
+- Проверять `@next/bundle-analyzer`
+
+### Данные
+- Parallel data fetching в Server Components
+- Кэширование: встроенный fetch cache / React Query
+- Streaming с Suspense для некритичных данных
+
+---
+
+## 5. Сеть
+
+- Сжатие: Brotli (автоматически в Vercel/Next.js)
+- `preconnect` для критичных доменов
+- `dns-prefetch` для вторичных
+- HTTP/2+ (автоматически)
+
+---
+
+## 6. Безопасность
+
+### Секреты
+- Только через `env` (не в коде, не в логах)
+- `NEXT_PUBLIC_` только для публичных
+- При добавлении env → добавить в `.env.example`
+
+### Валидация
+- Zod на клиенте и сервере
+- Server Actions с валидацией входных данных
+- Санация HTML перед рендером
+
+### Ссылки
+- Внешние: `rel="noopener noreferrer"`
+- `next/link` для внутренних (автоматический prefetch)
+
+### Защита от атак
+| Вектор | Защита |
+|--------|--------|
+| XSS | Санация, CSP, избегать `dangerouslySetInnerHTML` |
+| CSRF | Server Actions с автоматической защитой |
+| Clickjacking | `X-Frame-Options` в `next.config.js` headers |
+
+### Заголовки безопасности (next.config.js)
+```js
+headers: [
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+]
+```
+
+---
+
+## 7. Зависимости
+
+- Регулярный аудит: `npm audit`
+- Обновление критичных пакетов
+- Минимизация количества зависимостей
+- Проверка размера: `bundlephobia.com`

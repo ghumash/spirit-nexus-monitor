@@ -1,0 +1,21 @@
+@use '@/shared/styles/variables.scss' as *;
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.loading,
+.error,
+.empty {
+  padding: 2rem;
+  text-align: center;
+  color: $muted-foreground;
+}
+
+.error {
+  color: $destructive;
+}
+
